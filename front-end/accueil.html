@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page d'accueil</title>
+    <link rel="stylesheet" href="accueil.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Bouton mobile -->
+    <button class="toggle-btn" id="menuToggle">☰ Menu</button>
+
+    <div class="conteneur">
+        <!-- Menu latéral -->
+        <nav class="aloba" id="menu">
+            <h1>GESTION SCOLAIRE</h1>
+            <ul class="item">
+                <li><a href="#">ACCUEIL</a></li>
+                <li><a href="1.php">GESTION DES ELEVES</a></li>
+                <li><a href="2.php">GESTION DES ENSEIGNANTS</a></li>
+                <li><a href="3.html">GESTION DES PAIEMENTS</a></li>
+                <li><a href="4.html">GESTION DES BULLETINS</a></li>
+                <li><a href="5.html">GESTION DES COURS</a></li>
+                <li><a href="6.html">EMPLOI DU TEMPS</a></li>
+                <li><a href="6.html">LES ANNONCES</a></li>
+                <li><a href="logout.php">DECONNEXION</a></li>
+            </ul>
+        </nav>
+
+        <!-- Contenu principal -->
+        <main class="pote" id="mainContent">
+            <h2>Répartition des utilisateurs</h2>
+            <canvas id="userChart" width="300" height="300"></canvas>
+
+            <h2>Nombre d’élèves par niveau</h2>
+            <canvas id="eleveBarChart" width="400" height="300"></canvas>
+
+            <h1>Tableau de bord - Administration</h1>
+        
+            <div class="dashboard">
+                <div class="card card-eleves">
+                    <h2>Élèves</h2>
+                    <p>💼 Total : <strong>452</strong></p>
+                </div>
+                <div class="card card-enseignants">
+                    <h2>Enseignants</h2>
+                    <p>🧑‍🏫 Total : <strong>38</strong></p>
+                </div>
+                <div class="card card-paiements">
+                    <h2>Paiements</h2>
+                    <p>💰 Ce mois : <strong>1.200.000 FCFA</strong></p>
+                </div>
+                <div class="card card-absences">
+                    <h2>Absences</h2>
+                    <p>🚫 Non justifiées : <strong>15</strong></p>
+                </div>
+                <div class="card card-annonces">
+                    <h2>Annonces récentes</h2>
+                    <ul>
+                        <li>⚠️ Réunion prévue vendredi</li>
+                        <li>🗓️ Examen blanc 14/07</li>
+                    </ul>
+                </div>
+            </div>
+        </main>        
+    </div>
+
+    <script src="menu.js"></script>
+    <script>
+        const ctx = document.getElementById('userChart').getContext('2d');
+        const userChart = new Chart(ctx, {
+          type: 'pie',
+          data: {
+            labels: ['Élèves', 'Enseignants', 'Parents', 'Admins'],
+            datasets: [{
+              label: 'Répartition des utilisateurs',
+              data: [452, 38, 230, 2], // à remplacer par des données dynamiques
+              backgroundColor: ['#36A2EB', '#4BC0C0', '#FFCE56', '#FF6384']
+            }]
+          }
+        });
+      
+        const barCtx = document.getElementById('eleveBarChart').getContext('2d');
+        const eleveBarChart = new Chart(barCtx, {
+          type: 'bar',
+          data: {
+            labels: ['6ème', '5ème', '4ème', '3ème', '2nde', '1ère', 'Terminale'],
+            datasets: [{
+              label: 'Élèves par niveau',
+              data: [60, 58, 65, 55, 45, 42, 67], // exemple
+              backgroundColor: '#4e54c8'
+            }]
+          },
+          options: {
+            scales: {
+              y: { beginAtZero: true }
+            }
+          }
+        });
+      </script>
+</body>
+</html>
